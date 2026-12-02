@@ -1,23 +1,13 @@
 ---
+
 title: Slavki Privacy Policy
 permalink: /privacy/
----
 
-<!--
-Source of https://vskorop.github.io/slavki/privacy/ (TD-052).
-Before publishing:
-- replace the two [placeholders] below;
-- PostHog → Project settings → turn on "Discard client IP data" (the policy says
-  statistics are stored without the IP address);
-- turn on billing_live, or sync runs for every signed-in account, not only Plus.
-Publish: copy this file to privacy.md in the public `slavki` repository and enable
-GitHub Pages (Settings → Pages → Deploy from branch → main, root). Jekyll uses the
-permalink above.
--->
+---
 
 # Slavki Privacy Policy
 
-Effective: 26 November 2026
+Effective: 2 December 2026
 
 Slavki is an ebook reader that helps you learn the words you meet while reading. This
 policy explains what the app stores, what leaves your device, and why.
@@ -30,6 +20,8 @@ policy explains what the app stores, what leaves your device, and why.
   they're on all your devices.
 - When you look up a word or translate a sentence online, that text and its sentence
   are sent to translate it.
+- Your reading statistics are counted on your device; only daily totals sync.
+- A share code keeps a copy of the shared words on our server for 7 days.
 - Anonymous usage statistics are on by default, never include your words or books, and
   can be turned off.
 - We don't sell your data and don't show ads.
@@ -38,6 +30,11 @@ policy explains what the app stores, what leaves your device, and why.
 
 Books you import, your vocabulary, study progress, reading positions, bookmarks and
 settings are stored on your device. Reminders are scheduled on your device.
+
+Your reading statistics are counted on your device: each reading session (when it
+started and ended, active reading time, pages turned) and how often you looked up each
+word. Sessions and look-up counts never leave your device; look-up counts older than a
+year are merged into monthly totals there.
 
 ## Your account
 
@@ -63,18 +60,23 @@ our server so your other devices get them:
   bookmarks (not the book files);
 - short excerpts of the text around your reading positions, bookmarks and saved words,
   so the app can find those places again;
+- daily reading totals for each book and device: minutes read, pages turned, number
+  of sessions, the longest session and how far into the book you got (not when, or
+  what you read);
+- your last unfinished Learn session, so you can continue it on another device;
 - an identifier for each of your devices;
 - your reminders and app settings.
 
-The server is run by Supabase ([region placeholder]). Only your account can read this
-data.
+The server is run by Supabase, in the European Union (Ireland). Only your account can
+read this data. Reading statistics are never sent to usage statistics (below) or used
+for anything but showing them to you.
 
 ## Word lookups
 
 When you look up a word and it isn't in a dictionary downloaded on your device, the app
 sends **the word and the sentence it appears in** to our server. When you translate a
-whole sentence, it sends **the sentence**. Our server, which asks a
-translation service and returns the answer. The services are DeepL and Anthropic
+whole sentence, it sends **the sentence**. Our server asks a translation service and
+returns the answer. The services are DeepL and Anthropic
 (Claude). They receive the text only, not your email or account. Results are saved on
 your device so the same lookup isn't sent twice. To prevent abuse and apply the free
 limit, our server counts lookups by your IP address and, when you're signed in, by your
@@ -110,13 +112,27 @@ it's sent.
 
 ## Sharing vocabulary
 
-When you share a folder or set, the app creates a file with those words and sentences
-and hands it to the app you choose. We don't receive it.
+When you share a folder or set **as a file**, the app creates a file with those words
+and sentences and hands it to the app you choose. We don't receive it.
+
+When you **create a share code** (signed in only), the app uploads a copy of what the
+file would contain — the set or folder name, the words, translations, definitions and
+the sentences with their book and chapter titles; never your study progress, email or
+book files — and keeps it on our server under that code for **7 days**. Anyone who
+enters the code while signed in can add a copy. **Stop sharing** deletes the words at
+once; after 7 days the code is deleted. To prevent guessing, the server counts wrong
+codes per account for an hour; the counters are deleted within a day.
+
+## Free books (Shelves)
+
+Books from Shelves are public-domain titles downloaded from our server. Downloading one
+sends nothing about you beyond what any download needs (such as your IP address, to
+deliver it); the book is then imported like any other book and stays on your device.
 
 ## Keeping and deleting data
 
 Delete your account in **Profile → Account → Delete account**. This removes your account
-and everything synced to our server. Records of past purchases are kept by Apple or
+and everything synced to our server, including reading totals and share codes. Records of past purchases are kept by Apple or
 Google and RevenueCat as required for billing. Data on your device is removed when you
 delete the app.
 
@@ -135,4 +151,4 @@ be shown in the app.
 
 ## Contact
 
-[contact email]
+vskorop@gmail.com
