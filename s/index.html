@@ -17,6 +17,7 @@ repository (next to privacy.md). Add the App Store link once the app is live.
     :root { --paper: #17181B; --ink: #F1EEE7; --sub: #A29E95; --rule: #2C2E33; --accent: #6FB892; }
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--paper); color: var(--ink);
     font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
   main { max-width: 440px; margin: 0 auto; padding: 48px 16px; text-align: center; }
@@ -27,6 +28,10 @@ repository (next to privacy.md). Add the App Store link once the app is live.
     user-select: all; }
   button { font: inherit; font-weight: 600; color: var(--paper); background: var(--accent);
     border: 0; border-radius: 12px; min-height: 44px; padding: 0 20px; cursor: pointer; }
+  .open { display: flex; align-items: center; justify-content: center; min-height: 50px;
+    margin: 8px 0 10px; border-radius: 12px; background: var(--accent); color: var(--paper);
+    font-weight: 600; text-decoration: none; }
+  .secondary { background: transparent; color: var(--accent); border: 1px solid var(--rule); }
   ol { text-align: left; color: var(--ink); padding-left: 22px; margin: 28px 0 0; }
   li { margin: 6px 0; }
   .none { color: var(--sub); }
@@ -37,7 +42,8 @@ repository (next to privacy.md). Add the App Store link once the app is live.
   <h1 id="title">Words shared with you</h1>
   <p class="sub" id="lead">Add a copy to Slavki with this code. It works for 7 days.</p>
   <div class="code" id="code" aria-live="polite">—</div>
-  <button id="copy" type="button">Copy code</button>
+  <a class="open" id="open" href="#">Open in Slavki</a>
+  <button id="copy" type="button" class="secondary">Copy code</button>
   <ol id="steps">
     <li>Open Slavki and sign in.</li>
     <li>Vocabulary → <b>+</b> → <b>Share link or code</b>.</li>
@@ -54,6 +60,7 @@ repository (next to privacy.md). Add the App Store link once the app is live.
       document.getElementById('lead').textContent =
         'Добавьте копию в Slavki по этому коду. Он действует 7 дней.';
       document.getElementById('copy').textContent = 'Скопировать код';
+      document.getElementById('open').textContent = 'Открыть в Slavki';
       document.getElementById('steps').innerHTML =
         '<li>Откройте Slavki и войдите в аккаунт.</li>' +
         '<li>Словарь → <b>+</b> → <b>Ссылка или код</b>.</li>' +
@@ -69,13 +76,19 @@ repository (next to privacy.md). Add the App Store link once the app is live.
     var code = ok ? raw.replace('-', '').replace(/^(.{4})/, '$1-') : null;
     var el = document.getElementById('code');
     var btn = document.getElementById('copy');
+    var open = document.getElementById('open');
     if (!code) {
       el.textContent = ru ? 'Кода в ссылке нет' : 'No code in this link';
       el.className = 'code none';
       btn.hidden = true;
+      open.hidden = true;
       return;
     }
     el.textContent = code;
+    // The app's own link (TD-060): opens the preview with the code filled in.
+    // Without the app installed the browser can't open it; the steps below
+    // still work.
+    open.href = 'com.vskorop.reader://share/' + code.replace('-', '');
     btn.addEventListener('click', function () {
       var done = function () { btn.textContent = ru ? 'Скопировано' : 'Copied'; };
       if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
