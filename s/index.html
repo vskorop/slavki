@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+Source of https://vskorop.github.io/slavki/s/ (TD-060): the page a share link
+opens. The code is in the fragment (#7KQ2-M9XA), so it never reaches GitHub's
+servers or logs. Publish: copy to s/index.html in the public `slavki`
+repository (next to privacy.md). Add the App Store link once the app is live.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Slavki — shared words</title>
+<style>
+  :root { --paper: #F6F3EC; --ink: #1C1B19; --sub: #6B675F; --rule: #E4DFD4; --accent: #2F6B4F; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #17181B; --ink: #F1EEE7; --sub: #A29E95; --rule: #2C2E33; --accent: #6FB892; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 48px 16px; text-align: center; }
+  h1 { font: 600 26px/1.25 Georgia, serif; margin: 0 0 8px; }
+  .sub { color: var(--sub); margin: 0 0 28px; }
+  .code { font: 600 34px/1 Menlo, "Courier New", monospace; letter-spacing: 3px;
+    padding: 20px 12px; border: 1px solid var(--rule); border-radius: 20px; margin: 0 0 12px;
+    user-select: all; }
+  button { font: inherit; font-weight: 600; color: var(--paper); background: var(--accent);
+    border: 0; border-radius: 12px; min-height: 44px; padding: 0 20px; cursor: pointer; }
+  ol { text-align: left; color: var(--ink); padding-left: 22px; margin: 28px 0 0; }
+  li { margin: 6px 0; }
+  .none { color: var(--sub); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Words shared with you</h1>
+  <p class="sub" id="lead">Add a copy to Slavki with this code. It works for 7 days.</p>
+  <div class="code" id="code" aria-live="polite">—</div>
+  <button id="copy" type="button">Copy code</button>
+  <ol id="steps">
+    <li>Open Slavki and sign in.</li>
+    <li>Vocabulary → <b>+</b> → <b>Share link or code</b>.</li>
+    <li>Enter the code. You’ll see the words before adding them.</li>
+  </ol>
+</main>
+<script>
+  (function () {
+    var ru = (navigator.language || '').toLowerCase().indexOf('ru') === 0;
+    if (ru) {
+      document.documentElement.lang = 'ru';
+      document.title = 'Slavki — слова для вас';
+      document.getElementById('title').textContent = 'С вами поделились словами';
+      document.getElementById('lead').textContent =
+        'Добавьте копию в Slavki по этому коду. Он действует 7 дней.';
+      document.getElementById('copy').textContent = 'Скопировать код';
+      document.getElementById('steps').innerHTML =
+        '<li>Откройте Slavki и войдите в аккаунт.</li>' +
+        '<li>Словарь → <b>+</b> → <b>Ссылка или код</b>.</li>' +
+        '<li>Введите код. Перед добавлением вы увидите слова.</li>';
+    }
+    var raw = '';
+    try {
+      raw = decodeURIComponent(location.hash.replace(/^#/, '')).toUpperCase();
+    } catch (e) {
+      raw = ''; // a broken link: shown as "no code"
+    }
+    var ok = /^[0-9A-HJKMNP-TV-Z]{4}-?[0-9A-HJKMNP-TV-Z]{4}$/.test(raw);
+    var code = ok ? raw.replace('-', '').replace(/^(.{4})/, '$1-') : null;
+    var el = document.getElementById('code');
+    var btn = document.getElementById('copy');
+    if (!code) {
+      el.textContent = ru ? 'Кода в ссылке нет' : 'No code in this link';
+      el.className = 'code none';
+      btn.hidden = true;
+      return;
+    }
+    el.textContent = code;
+    btn.addEventListener('click', function () {
+      var done = function () { btn.textContent = ru ? 'Скопировано' : 'Copied'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
+    });
+  })();
+</script>
+</body>
+</html>
