@@ -142,7 +142,7 @@ Slavki is not directed at children under 13, and we don't knowingly collect thei
 
 ## Your rights
 
-You can ask to see, correct, export or delete your data. Write to [contact email].
+You can ask to see, correct, export or delete your data. Write to vskorop@gmail.com.
 
 ## Changes
 
