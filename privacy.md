@@ -1,21 +1,20 @@
 ---
-
 title: Slavki Privacy Policy
 permalink: /privacy/
-
 ---
 
 # Slavki Privacy Policy
 
-Effective: 2 December 2026
+Effective: 14 December 2026
 
 Slavki is an ebook reader that helps you learn the words you meet while reading. This
 policy explains what the app stores, what leaves your device, and why.
 
 ## Short version
 
-- Your books stay on your device. We never upload book files.
-- Without an account, everything stays on your device.
+- Without an account, everything stays on your device, including your books.
+- When you're signed in, we keep a private copy of the book files you import, so your
+  library is on all your devices. Only your account can download them.
 - When you're signed in, your vocabulary and progress sync through our server so
   they're on all your devices.
 - When you look up a word or translate a sentence online, that text and its sentence
@@ -29,7 +28,8 @@ policy explains what the app stores, what leaves your device, and why.
 ## What stays on your device
 
 Books you import, your vocabulary, study progress, reading positions, bookmarks and
-settings are stored on your device. Reminders are scheduled on your device.
+settings are stored on your device. When you're signed in, a copy of your book files is
+also kept on our server (see **Your books in the cloud**). Reminders are scheduled on your device.
 
 Your reading statistics are counted on your device: each reading session (when it
 started and ended, active reading time, pages turned) and how often you looked up each
@@ -57,7 +57,7 @@ our server so your other devices get them:
 - folders, sets and study history (answers and review dates);
 - the titles, authors, language and chapter names of your books, a fingerprint of each
   book file (to recognise the same book on another device), your reading positions and
-  bookmarks (not the book files);
+  bookmarks (the book files themselves are covered under **Your books in the cloud**);
 - short excerpts of the text around your reading positions, bookmarks and saved words,
   so the app can find those places again;
 - daily reading totals for each book and device: minutes read, pages turned, number
@@ -70,6 +70,39 @@ our server so your other devices get them:
 The server is run by Supabase, in the European Union (Ireland). Only your account can
 read this data. Reading statistics are never sent to usage statistics (below) or used
 for anything but showing them to you.
+
+## Your books in the cloud
+
+When you're signed in, with or without Slavki Plus, the app uploads **the book files you
+import** to our server, so the same books are on your other devices and come back if you
+sign out and in again. Free accounts keep up to 3 books; Slavki Plus keeps up to 2 GB.
+Each file can be up to 100 MB.
+
+For each book we store:
+
+- the original file, as you imported it;
+- its fingerprint (a SHA-256 hash), size and format;
+- its title, author, language and cover colour, so it can be listed before it is
+  downloaded.
+
+The files are stored by Supabase, in the European Union (Ireland), in private storage.
+Only your account can download them: each download uses a link that works for 10
+minutes. Your files are never shared with other users, even when someone else has the
+same book. We don't read, analyse or use the contents of your books; the server checks
+only their size.
+
+Books from **Shelves** (below) are not uploaded: your account only notes which ones you
+added, with their title and author, so your other devices can list them.
+
+**Removing a book from the cloud.** **Remove from cloud** (on the book's page) or
+deleting the book removes its cloud copy. The file is kept for up to 30 days, so it
+comes back if you add the same book again, and is then deleted. After that we keep only
+the book's fingerprint, title and author, so your other devices don't upload it again.
+These are deleted with your account. **Remove download** deletes the file from your
+device only.
+
+If your Slavki Plus subscription ends, your files stay in the cloud and can still be
+downloaded; new books aren't uploaded while you're over the free limit.
 
 ## Word lookups
 
@@ -127,12 +160,15 @@ codes per account for an hour; the counters are deleted within a day.
 
 Books from Shelves are public-domain titles downloaded from our server. Downloading one
 sends nothing about you beyond what any download needs (such as your IP address, to
-deliver it); the book is then imported like any other book and stays on your device.
+deliver it); the book is then imported like any other book. When you're signed in, your
+account notes that you added it (not a copy of the file; see **Your books in the
+cloud**).
 
 ## Keeping and deleting data
 
 Delete your account in **Profile → Account → Delete account**. This removes your account
-and everything synced to our server, including reading totals and share codes. Records of past purchases are kept by Apple or
+and everything stored on our server for it, including your book files in the cloud,
+reading totals and share codes. Records of past purchases are kept by Apple or
 Google and RevenueCat as required for billing. Data on your device is removed when you
 delete the app.
 
