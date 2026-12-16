@@ -1,0 +1,187 @@
+# English strings of the site. To add a language, copy this file to
+# _data/i18n/<code>.yml, translate the values (keep the keys), create
+# <code>/index.html with `lang: <code>` and `layout: home`, and set
+# ready: true for it in _data/site.yml.
+
+meta:
+  title: "Slavki: read books and learn the words you meet"
+  description: "Slavki is a reader where you tap any word, see its translation in context, and save it to a flashcard."
+
+nav:
+  label: Sections
+  features: Features
+  pricing: Pricing
+  contact: Contact
+  get_app: Get the app
+  home: Slavki home page
+
+stores:
+  app_store_pre: Download on the
+  app_store: App Store
+  google_play_pre: Get it on
+  google_play: Google Play
+
+footer:
+  copyright: "© 2026 Slavki"
+  label: Footer
+  privacy: Privacy
+  terms: Terms
+  contact: Contact
+  languages: Language
+
+hero:
+  title_before: "Understand every word, and "
+  title_mark: "remember it."
+  lead: "Slavki is a reader where you tap any word, see its translation in context, and save it to a flashcard."
+  note: "Free to start. No account needed to read."
+  screenshot_alt: "Slavki on iPhone: a page of a book with a word translated in context"
+  slot: iPhone screenshot
+
+how:
+  eyebrow: How it works
+  title: Three steps from a new word to a known one
+  steps:
+    - title: Open a book
+      text: Add an EPUB or FB2 file and start reading.
+      screenshot: step_1
+      alt: "Slavki library with a book being opened"
+      slot: Step 1 screenshot
+    - title: Tap a word or a sentence
+      text: See the translation that fits the context, and save it.
+      screenshot: step_2
+      alt: "A tapped word with its translation in context"
+      slot: Step 2 screenshot
+    - title: Learn what you saved
+      text: Review it on flashcards and in Learn.
+      screenshot: step_3
+      alt: "A flashcard with a saved word"
+      slot: Step 3 screenshot
+
+features:
+  eyebrow: Features
+  title: Everything between reading and remembering
+  items:
+    - title: Translation in context
+      text: Tap a word and see what it means in this sentence. Phrases and idioms included.
+      icon: '<path d="M4 5h16v11H10l-6 4z"/><path d="M8 9h8M8 12h5"/>'
+    - title: Offline dictionaries
+      text: Look words up with no connection and no limits.
+      icon: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'
+    - title: Folders and sets
+      text: Keep saved words organized by book, topic or goal.
+      icon: '<path d="M3 6h6l2 2h10v11H3z"/>'
+    - title: Flashcards and Learn
+      text: Review saved words on cards, or let Learn guide the session.
+      icon: '<rect x="3" y="8" width="14" height="11" rx="2"/><path d="M7 5h14v11"/>'
+    - title: Spaced repetition and reminders
+      text: Words come back just before you would forget them, with reminders to study.
+      icon: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'
+    - title: Sync and cloud books
+      text: Your vocabulary, progress and books on every device.
+      icon: '<path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1 .5 8.5z"/>'
+    - title: Share sets by code
+      text: Send a set to a friend with a short code that works for 7 days.
+      icon: '<path d="M4 12v7h16v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/>'
+    - title: 5 interface languages
+      text: English, Russian, Spanish, French and Italian.
+      icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3.5 3 14.5 0 18"/><path d="M12 3c-3 3.5-3 14.5 0 18"/>'
+
+# Cell values: "check" (included), "dash" (not included) or text.
+# short / name_short: shorter variant shown on phones (below 720px).
+pricing:
+  eyebrow: Pricing
+  title: Read for free. Add Plus when you want more.
+  lead: Start without an account. Slavki Plus comes with 7 days free.
+  included: Included
+  not_included: Not included
+  feature: Feature
+  plans:
+    - name: No account
+      note: Free. Just open a book.
+    - name: Free account
+      note: Free. Sign in to add AI and sharing.
+    - name: Slavki Plus
+      name_short: Plus
+      note: Monthly or yearly. 7 days free.
+  rows:
+    - name: Read EPUB and FB2
+      cells: [check, check, check]
+    - name: Save words, folders and sets
+      cells: [check, check, check]
+    - name: Offline dictionaries
+      name_short: Offline dictionaries, unlimited
+      cells: [Unlimited, Unlimited, Unlimited]
+      short: [check, check, check]
+    - name: AI translation of a word or sentence
+      cells: [dash, "10 a day, words and sentences combined", Unlimited]
+      short: [dash, "10 a day", Unlimited]
+    - name: AI translation of word lists on import
+      cells: [dash, "500 words a day", Unlimited]
+    - name: Flashcards
+      cells: [check, check, check]
+    - name: Learn mode and spaced repetition
+      cells: [dash, dash, check]
+    - name: Study reminders
+      cells: [dash, dash, check]
+    - name: Sync of vocabulary and progress across devices
+      name_short: Sync across devices
+      cells: [dash, dash, check]
+    - name: Books in the cloud
+      cells: [dash, "3 books", "Up to 2 GB (up to 5,000 books)"]
+      short: [dash, "3 books", "Up to 2 GB"]
+    - name: Sharing sets by code
+      cells: [dash, "Up to 20 codes per 7 days", "Up to 20 codes per 7 days"]
+      short: [dash, "20 codes per 7 days", "20 codes per 7 days"]
+    - name: Free trial
+      cells: [dash, dash, "7 days, once"]
+  note_short: "The free AI limit counts words and sentences together. Plus cloud storage holds up to 5,000 books."
+  note: "Slavki Plus is a monthly or yearly subscription. Prices are set per country, and the App Store shows yours before you subscribe. The 7-day free trial is available once."
+
+faq:
+  eyebrow: FAQ
+  title: Questions people ask
+  items:
+    - q: Do I need an account?
+      a: No. You can read books, save words, use offline dictionaries and study flashcards without one. An account adds AI translation, cloud books and sharing sets by code.
+    - q: What works offline?
+      a: Reading, offline dictionaries, your saved words and flashcards. AI translation and sync need a connection.
+    - q: Why does AI translation need an account?
+      a: AI translation runs on our servers and has daily limits on the free plan, so it is tied to an account. Without one, nothing you read is sent for translation.
+    - q: How do I cancel my subscription?
+      a: "In the App Store settings: open Settings on your iPhone, tap your name, then Subscriptions, and choose Slavki."
+    - q: How do I delete my account and data?
+      a: In the app, open Profile and choose Delete account.
+    - q: Will there be an Android version?
+      a: "[ANDROID ANSWER]"
+
+contact:
+  eyebrow: Contact
+  title: Need help?
+  lead: Write to support and we will get back to you.
+  privacy: Privacy policy
+  terms: Terms of use (Apple standard EULA)
+
+privacy:
+  title: Privacy Policy
+  updated: Last updated
+  toc: On this page
+  questions: "Questions about this policy:"
+
+# /s/ (share code page). The script picks this block by navigator.language.
+share:
+  title: "Slavki: a word set shared with you"
+  eyebrow: Shared set
+  heading: Someone shared a word set with you
+  code_label: Set code
+  open: Open in Slavki
+  copy: Copy code
+  copied: Copied
+  account_strong: You need an account.
+  account_rest: " Sign in in the app, then open the code."
+  expiry: The code works for 7 days.
+  not_opened: App did not open?
+  private: The code stays in your browser. It is never sent to our server.
+  invalid_heading: This link has no valid set code
+  invalid_text: Set codes look like XXXX-XXXX and work for 7 days. Ask the person who shared the set to send it again.
+  home: Go to the Slavki home page
+  noscript: Turn on JavaScript to see the set code from this link.

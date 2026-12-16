@@ -1,0 +1,17 @@
+<!doctype html>
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- assign en = site.data.i18n.en -%}
+<html lang="{{ lang }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include header.html %}
+<main id="main" class="{{ page.main_class | default: layout.main_class }}" tabindex="-1">
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
+</html>

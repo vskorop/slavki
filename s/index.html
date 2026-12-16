@@ -1,71 +1,94 @@
-<!doctype html>
-<!--
-Source of https://vskorop.github.io/slavki/s/ (TD-060): the page a share link
-opens. The code is in the fragment (#7KQ2-M9XA), so it never reaches GitHub's
-servers or logs. Publish: copy to s/index.html in the public `slavki`
-repository (next to privacy.md). Add the App Store link once the app is live.
--->
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Slavki — shared words</title>
-<style>
-  :root { --paper: #F6F3EC; --ink: #1C1B19; --sub: #6B675F; --rule: #E4DFD4; --accent: #2F6B4F; }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #17181B; --ink: #F1EEE7; --sub: #A29E95; --rule: #2C2E33; --accent: #6FB892; }
-  }
-  * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  body { margin: 0; background: var(--paper); color: var(--ink);
-    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; }
-  main { max-width: 440px; margin: 0 auto; padding: 48px 16px; text-align: center; }
-  h1 { font: 600 26px/1.25 Georgia, serif; margin: 0 0 8px; }
-  .sub { color: var(--sub); margin: 0 0 28px; }
-  .code { font: 600 34px/1 Menlo, "Courier New", monospace; letter-spacing: 3px;
-    padding: 20px 12px; border: 1px solid var(--rule); border-radius: 20px; margin: 0 0 12px;
-    user-select: all; }
-  button { font: inherit; font-weight: 600; color: var(--paper); background: var(--accent);
-    border: 0; border-radius: 12px; min-height: 44px; padding: 0 20px; cursor: pointer; }
-  .open { display: flex; align-items: center; justify-content: center; min-height: 50px;
-    margin: 8px 0 10px; border-radius: 12px; background: var(--accent); color: var(--paper);
-    font-weight: 600; text-decoration: none; }
-  .secondary { background: transparent; color: var(--accent); border: 1px solid var(--rule); }
-  ol { text-align: left; color: var(--ink); padding-left: 22px; margin: 28px 0 0; }
-  li { margin: 6px 0; }
-  .none { color: var(--sub); }
-</style>
-</head>
-<body>
-<main>
-  <h1 id="title">Words shared with you</h1>
-  <p class="sub" id="lead">Add a copy to Slavki with this code. It works for 7 days.</p>
-  <div class="code" id="code" aria-live="polite">—</div>
-  <a class="open" id="open" href="#">Open in Slavki</a>
-  <button id="copy" type="button" class="secondary">Copy code</button>
-  <ol id="steps">
-    <li>Open Slavki and sign in.</li>
-    <li>Vocabulary → <b>+</b> → <b>Share link or code</b>.</li>
-    <li>Enter the code. You’ll see the words before adding them.</li>
-  </ol>
-</main>
+---
+layout: default
+title: "Slavki: a word set shared with you"
+description: "Open a word set someone shared with you in Slavki."
+noindex: true
+main_class: page-share
+---
+{%- comment -%}
+  The page a share link opens: https://<site>/s/#K7QM-2XRD (TD-060).
+  The code is only in the fragment, so it never reaches the server or its
+  logs, and the script below never sends it anywhere. This URL must not
+  change: the app builds these links and they have already been sent.
+{%- endcomment -%}
+{%- assign t = site.data.i18n.en.share -%}
+{%- assign s = site.data.site -%}
+<div class="share-card" id="share-invalid">
+  <div class="icon-tile icon-tile--large"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5v.2"/></svg></div>
+  <div class="stack-10">
+    <h1 data-i18n="invalid_heading">{{ t.invalid_heading }}</h1>
+    <p class="muted" data-i18n="invalid_text">{{ t.invalid_text }}</p>
+    <noscript><p class="muted">{{ t.noscript }}</p></noscript>
+  </div>
+  <a class="btn btn--accent" href="{{ '/' | relative_url }}" data-i18n="home">{{ t.home }}</a>
+</div>
+
+<div class="share-card" id="share-valid" hidden>
+  <div class="stack-8">
+    <p class="eyebrow" data-i18n="eyebrow">{{ t.eyebrow }}</p>
+    <h1 data-i18n="heading">{{ t.heading }}</h1>
+  </div>
+  <div class="code-box">
+    <div class="code-box__label" id="code-label" data-i18n="code_label">{{ t.code_label }}</div>
+    <div class="code-box__code" id="code" aria-labelledby="code-label"></div>
+  </div>
+  <div class="stack-12">
+    <a class="btn btn--accent" id="open" href="{{ '/' | relative_url }}" data-i18n="open">{{ t.open }}</a>
+    <button class="btn btn--outline" id="copy" type="button" data-i18n="copy">{{ t.copy }}</button>
+    <p class="visually-hidden" id="copy-status" aria-live="polite"></p>
+  </div>
+  <ul class="share-facts">
+    <li>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+      <span><strong data-i18n="account_strong">{{ t.account_strong }}</strong><span data-i18n="account_rest">{{ t.account_rest }}</span></span>
+    </li>
+    <li>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span data-i18n="expiry">{{ t.expiry }}</span>
+    </li>
+  </ul>
+  <div class="share-stores">
+    <p class="share-stores__title" data-i18n="not_opened">{{ t.not_opened }}</p>
+    {% include store-buttons.html class="stores--full" %}
+  </div>
+  <p class="small muted" data-i18n="private">{{ t.private }}</p>
+</div>
+
 <script>
-  (function () {
-    var ru = (navigator.language || '').toLowerCase().indexOf('ru') === 0;
-    if (ru) {
-      document.documentElement.lang = 'ru';
-      document.title = 'Slavki — слова для вас';
-      document.getElementById('title').textContent = 'С вами поделились словами';
-      document.getElementById('lead').textContent =
-        'Добавьте копию в Slavki по этому коду. Он действует 7 дней.';
-      document.getElementById('copy').textContent = 'Скопировать код';
-      document.getElementById('open').textContent = 'Открыть в Slavki';
-      document.getElementById('steps').innerHTML =
-        '<li>Откройте Slavki и войдите в аккаунт.</li>' +
-        '<li>Словарь → <b>+</b> → <b>Ссылка или код</b>.</li>' +
-        '<li>Введите код. Перед добавлением вы увидите слова.</li>';
+(function () {
+  // Strings for the share page, by language (from _data/i18n/*.yml).
+  var STRINGS = {
+    {%- for pair in site.data.i18n %}{% if pair[1].share %}
+    {{ pair[0] | jsonify }}: {{ pair[1].share | jsonify }}{% unless forloop.last %},{% endunless %}
+    {%- endif %}{% endfor %}
+  };
+  var SCHEME = {{ s.app_share_scheme | jsonify }};
+
+  var nav = (navigator.language || '').toLowerCase().split('-')[0];
+  var lang = STRINGS[nav] ? nav : 'en';
+  var t = STRINGS[lang];
+  if (lang !== 'en') {
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-i18n');
+      if (t[key]) nodes[i].textContent = t[key];
     }
+  }
+
+  var invalid = document.getElementById('share-invalid');
+  var valid = document.getElementById('share-valid');
+  var codeEl = document.getElementById('code');
+  var open = document.getElementById('open');
+  var copy = document.getElementById('copy');
+  var status = document.getElementById('copy-status');
+  var code = null;
+  var timer = null;
+
+  // Same rules as the previous /s/ page: Crockford base32 (no I, L, O, U),
+  // 8 characters, an optional dash in the middle, case-insensitive.
+  function readCode() {
     var raw = '';
     try {
       raw = decodeURIComponent(location.hash.replace(/^#/, '')).toUpperCase();
@@ -73,27 +96,56 @@ repository (next to privacy.md). Add the App Store link once the app is live.
       raw = ''; // a broken link: shown as "no code"
     }
     var ok = /^[0-9A-HJKMNP-TV-Z]{4}-?[0-9A-HJKMNP-TV-Z]{4}$/.test(raw);
-    var code = ok ? raw.replace('-', '').replace(/^(.{4})/, '$1-') : null;
-    var el = document.getElementById('code');
-    var btn = document.getElementById('copy');
-    var open = document.getElementById('open');
-    if (!code) {
-      el.textContent = ru ? 'Кода в ссылке нет' : 'No code in this link';
-      el.className = 'code none';
-      btn.hidden = true;
-      open.hidden = true;
-      return;
+    return ok ? raw.replace('-', '').replace(/^(.{4})/, '$1-') : null;
+  }
+
+  function render() {
+    code = readCode();
+    invalid.hidden = !!code;
+    valid.hidden = !code;
+    if (!code) return;
+    codeEl.textContent = code;
+    // The app's own link: opens the preview with the code filled in.
+    open.href = SCHEME + code.replace('-', '');
+    resetCopy();
+  }
+
+  function resetCopy() {
+    clearTimeout(timer);
+    copy.textContent = t.copy;
+  }
+
+  function copied() {
+    copy.textContent = t.copied;
+    status.textContent = '';
+    setTimeout(function () { status.textContent = t.copied; }, 50);
+    clearTimeout(timer);
+    timer = setTimeout(resetCopy, 2000);
+  }
+
+  // Fallback for browsers without the async clipboard: select and copy.
+  function copyBySelection() {
+    var range = document.createRange();
+    range.selectNodeContents(codeEl);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { sel.removeAllRanges(); copied(); }
+    // If copying failed, the code stays selected so it can be copied by hand.
+  }
+
+  copy.addEventListener('click', function () {
+    if (!code) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(copied, copyBySelection);
+    } else {
+      copyBySelection();
     }
-    el.textContent = code;
-    // The app's own link (TD-060): opens the preview with the code filled in.
-    // Without the app installed the browser can't open it; the steps below
-    // still work.
-    open.href = 'com.vskorop.reader://share/' + code.replace('-', '');
-    btn.addEventListener('click', function () {
-      var done = function () { btn.textContent = ru ? 'Скопировано' : 'Copied'; };
-      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
-    });
-  })();
+  });
+
+  window.addEventListener('hashchange', render);
+  render();
+})();
 </script>
-</body>
-</html>

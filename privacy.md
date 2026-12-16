@@ -1,11 +1,18 @@
 ---
+layout: privacy
 title: Slavki Privacy Policy
+description: What the Slavki app stores, what leaves your device, and why.
 permalink: /privacy/
+updated: 14 December 2026
 ---
 
-# Slavki Privacy Policy
+<nav class="toc" aria-label="Contents" markdown="1">
+<p class="toc__title">On this page</p>
 
-Effective: 14 December 2026
+* toc
+{:toc}
+
+</nav>
 
 Slavki is an ebook reader that helps you learn the words you meet while reading. This
 policy explains what the app stores, what leaves your device, and why.
@@ -178,7 +185,7 @@ Slavki is not directed at children under 13, and we don't knowingly collect thei
 
 ## Your rights
 
-You can ask to see, correct, export or delete your data. Write to vskorop@gmail.com.
+You can ask to see, correct, export or delete your data. Write to vvvskorop@gmail.com.
 
 ## Changes
 
@@ -187,4 +194,4 @@ be shown in the app.
 
 ## Contact
 
-vskorop@gmail.com
+vvvskorop@gmail.com

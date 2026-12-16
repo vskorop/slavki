@@ -1,0 +1,18 @@
+{%- if page.layout == "home" -%}{%- assign home = "" -%}{%- else -%}{%- assign home = "/" | relative_url -%}{%- endif -%}
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__row">
+      <div class="muted">{{ en.footer.copyright }}</div>
+      <nav class="site-footer__links" aria-label="{{ en.footer.label }}">
+        <a href="{{ '/privacy/' | relative_url }}">{{ en.footer.privacy }}</a>
+        <a href="{{ site.data.site.terms_url }}">{{ en.footer.terms }}</a>
+        <a href="{{ home }}#contacts">{{ en.footer.contact }}</a>
+      </nav>
+    </div>
+    <nav class="langs" aria-label="{{ en.footer.languages }}">
+      {%- for l in site.data.site.languages %}{% if l.ready %}
+      <a href="{{ l.path | relative_url }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.code == lang and page.layout == "home" %} aria-current="page"{% elsif l.code == lang %} aria-current="true"{% endif %}>{{ l.name }}</a>
+      {%- endif %}{% endfor %}
+    </nav>
+  </div>
+</footer>
