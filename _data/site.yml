@@ -1,0 +1,33 @@
+# Every placeholder of the site lives here: replace a value once and it is
+# updated on every page. Do not invent values: leave the [BRACKETS] until the
+# real data is known.
+
+support_email: "vvvskorop@gmail.com"
+
+app_store_url: "[APP STORE URL]"
+google_play_url: "[GOOGLE PLAY URL]"
+# Numeric id only (e.g. 1234567890). The apple-itunes-app meta tag is emitted
+# only once this is a real id, so Safari does not show a broken banner.
+app_store_id: "[APP STORE ID]"
+
+terms_url: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+
+# Custom URL scheme of the app, used by "Open in Slavki" on /s/.
+app_share_scheme: "com.vskorop.reader://share/"
+
+# Screenshots: put the files at these paths and they replace the grey slots.
+screenshots:
+  hero: /assets/screenshots/hero.png
+  step_1: /assets/screenshots/step-1.png
+  step_2: /assets/screenshots/step-2.png
+  step_3: /assets/screenshots/step-3.png
+
+# Languages of the site. Only languages with ready: true get a link in the
+# footer and an hreflang tag; set it once /<code>/ is translated.
+languages:
+  - { code: en, name: English, path: /, ready: true }
+  - { code: ru, name: Русский, path: /ru/, ready: false }
+  - { code: es, name: Español, path: /es/, ready: false }
+  - { code: fr, name: Français, path: /fr/, ready: false }
+  - { code: de, name: Deutsch, path: /de/, ready: false }
+  - { code: it, name: Italiano, path: /it/, ready: false }

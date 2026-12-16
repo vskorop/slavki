@@ -1,0 +1,143 @@
+---
+layout: default
+hreflang: true
+---
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.i18n[lang] | default: site.data.i18n.en -%}
+{%- assign s = site.data.site -%}
+{%- capture check -%}<svg class="mark-yes" role="img" aria-label="{{ t.pricing.included }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{%- endcapture -%}
+{%- capture dash -%}<span class="mark-no" role="img" aria-label="{{ t.pricing.not_included }}">—</span>{%- endcapture -%}
+
+<section class="hero" id="get">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <h1 class="hero__title">{{ t.hero.title_before }}<mark>{{ t.hero.title_mark }}</mark></h1>
+      <p class="hero__lead">{{ t.hero.lead }}</p>
+      <div class="hero__cta">
+        {% include store-buttons.html %}
+        <p class="small muted">{{ t.hero.note }}</p>
+      </div>
+    </div>
+    {% include phone.html src=s.screenshots.hero alt=t.hero.screenshot_alt slot=t.hero.slot class="phone--hero" %}
+  </div>
+</section>
+
+<section class="section section--alt" id="how" aria-labelledby="how-title">
+  <div class="container section__inner">
+    <div class="section__head">
+      <p class="eyebrow">{{ t.how.eyebrow }}</p>
+      <h2 id="how-title">{{ t.how.title }}</h2>
+    </div>
+    <ol class="steps">
+      {%- for step in t.how.steps %}
+      <li class="card step">
+        {%- assign step_src = s.screenshots[step.screenshot] %}
+        {% include phone.html src=step_src alt=step.alt slot=step.slot class="phone--step" %}
+        <div class="step__body">
+          <div class="step__num" aria-hidden="true">{{ forloop.index }}</div>
+          <div class="stack-6">
+            <h3>{{ step.title }}</h3>
+            <p class="muted">{{ step.text }}</p>
+          </div>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container section__inner">
+    <div class="section__head">
+      <p class="eyebrow">{{ t.features.eyebrow }}</p>
+      <h2 id="features-title">{{ t.features.title }}</h2>
+    </div>
+    <ul class="features">
+      {%- for f in t.features.items %}
+      <li class="card feature">
+        <div class="icon-tile"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ f.icon }}</svg></div>
+        <div class="stack-6">
+          <h3>{{ f.title }}</h3>
+          <p class="muted">{{ f.text }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="pricing" aria-labelledby="pricing-title">
+  <div class="container section__inner">
+    <div class="section__head">
+      <p class="eyebrow">{{ t.pricing.eyebrow }}</p>
+      <h2 id="pricing-title">{{ t.pricing.title }}</h2>
+      <p class="section__lead">{{ t.pricing.lead }}</p>
+    </div>
+    <table class="pricing">
+      <colgroup><col class="pricing__col-name"><col><col><col class="pricing__col-plus"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col" class="pricing__corner"><span class="muted">{{ t.pricing.feature }}</span></th>
+          {%- for plan in t.pricing.plans %}
+          <th scope="col"{% if forloop.last %} class="is-plus"{% endif %}>
+            {%- if plan.name_short %}<span class="pricing__plan full">{{ plan.name }}</span><span class="pricing__plan short">{{ plan.name_short }}</span>
+            {%- else %}<span class="pricing__plan">{{ plan.name }}</span>{% endif %}
+            <span class="pricing__note full">{{ plan.note }}</span>
+          </th>
+          {%- endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {%- for row in t.pricing.rows %}
+        <tr>
+          <th scope="row">
+            {%- if row.name_short %}<span class="full">{{ row.name }}</span><span class="short">{{ row.name_short }}</span>{% else %}{{ row.name }}{% endif -%}
+          </th>
+          {%- for cell in row.cells %}
+          {%- assign i = forloop.index0 -%}
+          {%- assign short = row.short[i] | default: cell -%}
+          {%- capture full_html -%}{% if cell == "check" %}{{ check }}{% elsif cell == "dash" %}{{ dash }}{% else %}{{ cell }}{% endif %}{%- endcapture -%}
+          {%- capture short_html -%}{% if short == "check" %}{{ check }}{% elsif short == "dash" %}{{ dash }}{% else %}{{ short }}{% endif %}{%- endcapture %}
+          <td{% if forloop.last %} class="is-plus"{% endif %}>
+            {%- if short == cell %}{{ full_html }}{% else %}<span class="full">{{ full_html }}</span><span class="short">{{ short_html }}</span>{% endif -%}
+          </td>
+          {%- endfor %}
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    <p class="pricing__foot muted"><span class="short">{{ t.pricing.note_short }} </span>{{ t.pricing.note }}</p>
+  </div>
+</section>
+
+<section class="section section--alt" id="faq" aria-labelledby="faq-title">
+  <div class="container section__inner">
+    <div class="section__head">
+      <p class="eyebrow">{{ t.faq.eyebrow }}</p>
+      <h2 id="faq-title">{{ t.faq.title }}</h2>
+    </div>
+    <dl class="faq">
+      {%- for item in t.faq.items %}
+      <div class="faq__item">
+        <dt>{{ item.q }}</dt>
+        <dd class="muted">{{ item.a }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="contacts" aria-labelledby="contacts-title">
+  <div class="container section__inner">
+    <div class="section__head">
+      <p class="eyebrow">{{ t.contact.eyebrow }}</p>
+      <h2 id="contacts-title">{{ t.contact.title }}</h2>
+      <p class="section__lead">{{ t.contact.lead }}</p>
+    </div>
+    <div class="contact-links">
+      <a class="contact-links__email" href="mailto:{{ s.support_email }}">{{ s.support_email }}</a>
+      <a href="{{ '/privacy/' | relative_url }}">{{ t.contact.privacy }}</a>
+      <a href="{{ s.terms_url }}">{{ t.contact.terms }}</a>
+    </div>
+  </div>
+</section>

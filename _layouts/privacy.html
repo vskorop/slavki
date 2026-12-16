@@ -1,0 +1,18 @@
+---
+layout: default
+main_class: page-policy
+---
+{%- assign s = site.data.site -%}
+{%- assign en = site.data.i18n.en -%}
+<div class="container policy">
+  <div class="policy__head">
+    <h1>{{ en.privacy.title }}</h1>
+    {%- if page.updated %}
+    <p class="small muted">{{ en.privacy.updated }} {{ page.updated }}</p>
+    {%- endif %}
+  </div>
+{{ content }}
+  {%- unless s.support_email contains "[" %}
+  <p class="policy__questions small muted">{{ en.privacy.questions }} <a href="mailto:{{ s.support_email }}">{{ s.support_email }}</a></p>
+  {%- endunless %}
+</div>

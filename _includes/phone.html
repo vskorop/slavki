@@ -1,0 +1,13 @@
+{%- comment -%}
+  Phone frame with a screenshot. Shows a grey slot until the file exists.
+  include.src: site path of the screenshot; include.alt; include.slot: slot label;
+  include.class: size modifier.
+{%- endcomment -%}
+{%- assign shot = site.static_files | where: "path", include.src | first -%}
+<div class="phone {{ include.class }}">
+  {%- if shot %}
+  <img class="phone__screen" src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy">
+  {%- else %}
+  <div class="phone__screen phone__screen--slot" aria-hidden="true">{{ include.slot }}</div>
+  {%- endif %}
+</div>

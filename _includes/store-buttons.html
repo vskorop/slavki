@@ -1,0 +1,18 @@
+{%- comment -%}
+  Store buttons. TODO: replace the neutral icons with the official
+  "Download on the App Store" and "Get it on Google Play" badges
+  (developer.apple.com/app-store/marketing/guidelines,
+  play.google.com/intl/en_us/badges), following their guidelines.
+  include.class: extra class for the wrapper (stores--full on /s/).
+{%- endcomment -%}
+{%- assign en = site.data.i18n.en -%}
+<div class="stores {{ include.class }}">
+  <a class="store" href="{{ site.data.site.app_store_url }}">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+    <span class="store__text"><span class="store__pre">{{ en.stores.app_store_pre }}</span> <span class="store__name">{{ en.stores.app_store }}</span></span>
+  </a>
+  <a class="store" href="{{ site.data.site.google_play_url }}">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
+    <span class="store__text"><span class="store__pre">{{ en.stores.google_play_pre }}</span> <span class="store__name">{{ en.stores.google_play }}</span></span>
+  </a>
+</div>

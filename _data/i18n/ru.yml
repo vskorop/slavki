@@ -1,0 +1,21 @@
+# Russian strings. Only /s/ is translated for now: the previous /s/ page
+# already had Russian, and people with Russian browsers get these links.
+# The rest of the site waits for approved texts (see en.yml for the keys).
+
+share:
+  title: "Slavki: с вами поделились словами"
+  eyebrow: Набор слов
+  heading: С вами поделились набором слов
+  code_label: Код набора
+  open: Открыть в Slavki
+  copy: Скопировать код
+  copied: Скопировано
+  account_strong: Нужен аккаунт.
+  account_rest: " Войдите в приложении, затем откройте код."
+  expiry: Код действует 7 дней.
+  not_opened: Приложение не открылось?
+  private: Код остаётся в вашем браузере и не отправляется на наш сервер.
+  invalid_heading: В этой ссылке нет действующего кода набора
+  invalid_text: Коды наборов выглядят как XXXX-XXXX и действуют 7 дней. Попросите того, кто поделился набором, отправить его ещё раз.
+  home: На главную страницу Slavki
+  noscript: Включите JavaScript, чтобы увидеть код набора из этой ссылки.

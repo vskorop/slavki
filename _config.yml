@@ -1,0 +1,20 @@
+# Slavki website (GitHub Pages, Jekyll).
+# Served at the custom domain in CNAME, so baseurl is empty. If the site ever
+# moves back to https://vskorop.github.io/slavki/, set baseurl: "/slavki":
+# every internal link goes through relative_url / absolute_url.
+title: Slavki
+url: "https://legal.slavki.app"
+baseurl: ""
+lang: en
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  toc_levels: "2"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

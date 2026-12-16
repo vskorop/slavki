@@ -1,0 +1,15 @@
+{%- if page.layout == "home" -%}{%- assign home = "" -%}{%- else -%}{%- assign home = "/" | relative_url -%}{%- endif -%}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <div class="brand">
+      <img class="app-icon" src="{{ '/assets/img/slavki-icon.png' | relative_url }}" alt="" width="40" height="40">
+      <a class="brand__name" href="{{ '/' | relative_url }}">Slavki</a>
+    </div>
+    <nav class="site-nav" aria-label="{{ t.nav.label | default: en.nav.label }}">
+      <a href="{{ home }}#features">{{ en.nav.features }}</a>
+      <a href="{{ home }}#pricing">{{ en.nav.pricing }}</a>
+      <a href="{{ home }}#contacts">{{ en.nav.contact }}</a>
+    </nav>
+    <a class="btn btn--dark btn--small get-app" href="{{ home }}#get">{{ en.nav.get_app }}</a>
+  </div>
+</header>
